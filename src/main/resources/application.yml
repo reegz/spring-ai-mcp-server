@@ -1,0 +1,19 @@
+server:
+  port: 9090
+
+spring:
+  ai:
+    mcp:
+      server:
+        name: demo-mcp-server
+        version: 1.0.0
+        # WebMVC SSE endpoints:
+        sse-endpoint: /sse
+        sse-message-endpoint: /mcp/message
+        # Also enable stdio if you want CLI-style connections:
+        stdio: ${MCP_STDIO:false}
+        # Keep tools enabled:
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
