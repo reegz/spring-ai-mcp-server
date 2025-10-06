@@ -1,4 +1,4 @@
-package za.co.reegz.ai;
+package za.co.reegz.ai.repo;
 
 import org.springframework.stereotype.Component;
 import jakarta.annotation.PostConstruct;

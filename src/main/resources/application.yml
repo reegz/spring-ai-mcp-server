@@ -1,6 +1,13 @@
 server:
   port: 9090
 
+logging:
+  level:
+    root: INFO
+    za.co.reegz.ai: DEBUG    # your package for detailed logs
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+
 spring:
   ai:
     mcp:
@@ -11,9 +18,16 @@ spring:
         sse-endpoint: /sse
         sse-message-endpoint: /mcp/message
         # Also enable stdio if you want CLI-style connections:
-        stdio: ${MCP_STDIO:false}
+        stdio: ${MCP_STDIO:true}
         # Keep tools enabled:
         capabilities:
           tool: true
           resource: false
           prompt: false
+
+springdoc:
+  api-docs:
+    path: /openapi.json
+  swagger-ui:
+    path: /swagger-ui
+
